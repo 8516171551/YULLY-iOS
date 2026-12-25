@@ -8,8 +8,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Tracked local edits exist; commit or stash them before syncing.' }
     git diff --cached --quiet
     if ($LASTEXITCODE -ne 0) { throw 'Staged local edits exist; commit or stash them before syncing.' }
-    git merge --ff-only origin/main
-    if ($LASTEXITCODE -ne 0) { throw 'Could not fast-forward. The branch diverged from upstream.' }
+    git merge --no-edit origin/main
+    if ($LASTEXITCODE -ne 0) { throw 'Could not merge upstream. Resolve the conflict, then run: git push yully main' }
     git log -1 --format='YULLY-iOS synced: %H%n%s (%ad)' --date=iso-strict
 } finally {
     Pop-Location
