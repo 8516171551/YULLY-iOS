@@ -31,7 +31,7 @@ OBJCXXFLAGS := -std=c++17 -stdlib=libc++ -fPIC $(OPT_FLAGS) -Wall -Wextra -fvisi
 LDFLAGS := -shared -undefined dynamic_lookup -framework Foundation -framework UIKit -framework CoreGraphics -framework CoreFoundation -framework Security -framework CoreML -framework Vision -framework Metal -framework MetalKit
 
 # Include paths - add VM includes for Lua headers and source directory
-INCLUDES := -I. -I$(SDK)/usr/include -I$(SDK)/usr/include/c++/v1 -IVM/include -IVM/src -IVM/src/Luau -I$(SRC_DIR) -Iinclude
+INCLUDES := -I. -I$(SDK)/usr/include -I$(SDK)/usr/include/c++/v1 -IVM/include -IVM/src -IVM/src/Luau -I$(SRC_DIR)
 
 # iOS SDK flags for iOS 15+ compatibility
 PLATFORM_FLAGS := -isysroot $(SDK) -target $(TARGET_TRIPLE) -mios-version-min=$(MIN_IOS_VERSION) -DIOS_VERSION=$(MIN_IOS_VERSION) -DLUAU_PLATFORM_IOS=1 -DLUAU_TARGET_IOS=1

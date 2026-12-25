@@ -11,11 +11,11 @@
 // Forward declarations for Objective-C runtime types
 #ifdef __APPLE__
 #include "../objc_isolation.h"
-#include "../../include/objc/runtime.h"
+#include <objc/runtime.h>
 typedef void* HookIMP; // Use custom name to avoid conflict with system IMP
 #else
 #include "../objc_isolation.h"
-#include "../../include/objc/runtime.h"
+#include <objc/runtime.h>
 typedef void* HookIMP;
 #endif
 
