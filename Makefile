@@ -83,6 +83,7 @@ CPP_SOURCES += $(shell find $(CPP_DIR)/hooks -name "*.cpp" 2>/dev/null)
 CPP_SOURCES += $(shell find $(CPP_DIR)/naming_conventions -name "*.cpp" 2>/dev/null)
 CPP_SOURCES += $(shell find $(CPP_DIR)/anti_detection -name "*.cpp" 2>/dev/null)
 CPP_SOURCES += $(shell find $(CPP_DIR)/exec -name "*.cpp" 2>/dev/null)
+CPP_SOURCES := $(filter-out $(CPP_DIR)/main.cpp $(CPP_DIR)/native-lib.cpp,$(CPP_SOURCES))
 
 # iOS-specific sources
 iOS_CPP_SOURCES :=

@@ -23,7 +23,7 @@ namespace DobbyWrapper {
     static std::vector<std::pair<void*, void*>> hookHistory;
 
     // Hook a function using Dobby
-    void* Hook(void* targetAddr, void* replacementAddr) {
+    inline void* Hook(void* targetAddr, void* replacementAddr) {
         if (!targetAddr || !replacementAddr) return nullptr;
         
         void* originalFunc = nullptr;
@@ -45,7 +45,7 @@ namespace DobbyWrapper {
     }
 
     // Get the original function pointer for a hooked function
-    void* GetOriginalFunction(void* targetAddr) {
+    inline void* GetOriginalFunction(void* targetAddr) {
         std::lock_guard<std::mutex> lock(hookMutex);
         auto it = originalFunctions.find(targetAddr);
         if (it != originalFunctions.end()) {
@@ -55,7 +55,7 @@ namespace DobbyWrapper {
     }
 
     // Unhook a previously hooked function - Alternative implementation without DobbyUnHook
-    bool Unhook(void* targetAddr) {
+    inline bool Unhook(void* targetAddr) {
         if (!targetAddr) return false;
         
         {
@@ -76,7 +76,7 @@ namespace DobbyWrapper {
     }
 
     // Unhook all previously hooked functions
-    void UnhookAll() {
+    inline void UnhookAll() {
         std::lock_guard<std::mutex> lock(hookMutex);
         
         for (auto& pair : hookHistory) {
