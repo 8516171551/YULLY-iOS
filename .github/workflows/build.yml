@@ -18,9 +18,13 @@ jobs:
       - name: Install LLVM and linker
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld llvm make build-essential ldid dpkg-dev
+          sudo apt-get install -y clang lld llvm make build-essential dpkg-dev
           clang++ --version
           ld64.lld --version || true
+          curl -fL https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_linux_x86_64 -o /tmp/ldid
+          chmod +x /tmp/ldid
+          sudo mv /tmp/ldid /usr/local/bin/ldid
+          ldid 2>&1 | head -2 || true
 
       - name: Fetch Theos iPhoneOS SDK
         run: |
