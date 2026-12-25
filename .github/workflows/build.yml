@@ -18,7 +18,7 @@ jobs:
       - name: Install LLVM and linker
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld llvm make build-essential
+          sudo apt-get install -y clang lld llvm make build-essential ldid dpkg-dev
           clang++ --version
           ld64.lld --version || true
 
@@ -45,11 +45,15 @@ jobs:
           grep -q "dylib_initializer" artifacts/symbols.txt
           python3 tests/verify_macho.py artifacts/libmylibrary.dylib
 
-      - name: Upload dylib artifact
+      - name: Package rootful and rootless .deb installers
+        run: |
+          bash packaging/build_debs.sh artifacts/libmylibrary.dylib artifacts
+          ls -la artifacts
+          cat artifacts/SHA256SUMS
+
+      - name: Upload YULLY iOS artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: yully-ios-dylib
-          path: |
-            artifacts/libmylibrary.dylib
-            artifacts/symbols.txt
+          name: yully-ios-packages
+          path: artifacts/*
           if-no-files-found: error
