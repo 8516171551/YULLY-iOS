@@ -11,7 +11,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest  # Use macOS for iOS compatible builds
+    runs-on: macos-15-intel  # Intel runner queue is shorter than macOS arm64
 
     steps:
     - name: Checkout repository
