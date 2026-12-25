@@ -25,9 +25,9 @@ else
 	DEFS := -DPRODUCTION_BUILD=1
 endif
 
-CXXFLAGS := -std=c++17 -stdlib=libc++ -fPIC $(OPT_FLAGS) -Wall -Wextra -fvisibility=hidden -ferror-limit=0 -fno-limit-debug-info
+CXXFLAGS := -std=c++17 -stdlib=libc++ -fPIC $(OPT_FLAGS) -Wall -Wextra -ferror-limit=0 -fno-limit-debug-info
 CFLAGS := -fPIC $(OPT_FLAGS) -Wall -Wextra -fvisibility=hidden -ferror-limit=0 -fno-limit-debug-info
-OBJCXXFLAGS := -std=c++17 -stdlib=libc++ -fPIC $(OPT_FLAGS) -Wall -Wextra -fvisibility=hidden -ferror-limit=0 -fno-limit-debug-info
+OBJCXXFLAGS := -std=c++17 -stdlib=libc++ -fPIC $(OPT_FLAGS) -Wall -Wextra -ferror-limit=0 -fno-limit-debug-info
 LDFLAGS := -shared -undefined dynamic_lookup -Wl,-multiply_defined,suppress -framework Foundation -framework UIKit -framework CoreGraphics -framework CoreFoundation -framework Security -framework CoreML -framework Vision -framework Metal -framework MetalKit
 
 # Include paths - add VM includes for Lua headers and source directory
@@ -84,6 +84,9 @@ CPP_SOURCES += $(shell find $(CPP_DIR)/naming_conventions -name "*.cpp" 2>/dev/n
 CPP_SOURCES += $(shell find $(CPP_DIR)/anti_detection -name "*.cpp" 2>/dev/null)
 CPP_SOURCES += $(shell find $(CPP_DIR)/exec -name "*.cpp" 2>/dev/null)
 CPP_SOURCES := $(filter-out $(CPP_DIR)/main.cpp $(CPP_DIR)/native-lib.cpp,$(CPP_SOURCES))
+ifeq ($(USE_DOBBY),0)
+CPP_SOURCES += $(CPP_DIR)/dobby_stub.cpp
+endif
 
 # iOS-specific sources
 iOS_CPP_SOURCES :=

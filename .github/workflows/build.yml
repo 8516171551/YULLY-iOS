@@ -38,11 +38,17 @@ jobs:
           mkdir -p artifacts
           cp output/libmylibrary.dylib artifacts/libmylibrary.dylib
           file artifacts/libmylibrary.dylib
-          llvm-nm -g artifacts/libmylibrary.dylib | grep -E "luaopen_|ExecuteScript" || true
+          llvm-nm -g artifacts/libmylibrary.dylib > artifacts/symbols.txt
+          grep -E "ExecuteScript|luaopen_mylibrary|dylib_initializer" artifacts/symbols.txt
+          grep -q "ExecuteScript" artifacts/symbols.txt
+          grep -q "luaopen_mylibrary" artifacts/symbols.txt
+          grep -q "dylib_initializer" artifacts/symbols.txt
 
       - name: Upload dylib artifact
         uses: actions/upload-artifact@v4
         with:
           name: yully-ios-dylib
-          path: artifacts/libmylibrary.dylib
+          path: |
+            artifacts/libmylibrary.dylib
+            artifacts/symbols.txt
           if-no-files-found: error
