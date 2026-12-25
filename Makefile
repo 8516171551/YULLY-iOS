@@ -9,6 +9,7 @@ BUILD_TYPE ?= Release
 SDK ?= /Applications/Xcode_16.2.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.2.sdk
 ARCHS ?= arm64
 MIN_IOS_VERSION ?= 15.0
+TARGET_TRIPLE ?= arm64-apple-ios$(MIN_IOS_VERSION)
 
 # Feature flags - disabled for now to allow clean builds
 ENABLE_AI_FEATURES := 0
@@ -24,16 +25,16 @@ else
 	DEFS := -DPRODUCTION_BUILD=1
 endif
 
-CXXFLAGS := -std=c++17 -fPIC $(OPT_FLAGS) -Wall -Wextra -fvisibility=hidden -ferror-limit=0 -fno-limit-debug-info
+CXXFLAGS := -std=c++17 -stdlib=libc++ -fPIC $(OPT_FLAGS) -Wall -Wextra -fvisibility=hidden -ferror-limit=0 -fno-limit-debug-info
 CFLAGS := -fPIC $(OPT_FLAGS) -Wall -Wextra -fvisibility=hidden -ferror-limit=0 -fno-limit-debug-info
-OBJCXXFLAGS := -std=c++17 -fPIC $(OPT_FLAGS) -Wall -Wextra -fvisibility=hidden -ferror-limit=0 -fno-limit-debug-info
+OBJCXXFLAGS := -std=c++17 -stdlib=libc++ -fPIC $(OPT_FLAGS) -Wall -Wextra -fvisibility=hidden -ferror-limit=0 -fno-limit-debug-info
 LDFLAGS := -shared -undefined dynamic_lookup -framework Foundation -framework UIKit -framework CoreGraphics -framework CoreFoundation -framework Security -framework CoreML -framework Vision -framework Metal -framework MetalKit
 
 # Include paths - add VM includes for Lua headers and source directory
-INCLUDES := -I. -I/usr/local/include -I$(SDK)/usr/include -IVM/include -IVM/src -IVM/src/Luau -I$(SRC_DIR) -Iinclude
+INCLUDES := -I. -I$(SDK)/usr/include -I$(SDK)/usr/include/c++/v1 -IVM/include -IVM/src -IVM/src/Luau -I$(SRC_DIR) -Iinclude
 
 # iOS SDK flags for iOS 15+ compatibility
-PLATFORM_FLAGS := -isysroot $(SDK) -arch $(ARCHS) -mios-version-min=$(MIN_IOS_VERSION) -DIOS_VERSION=$(MIN_IOS_VERSION) -DLUAU_PLATFORM_IOS=1 -DLUAU_TARGET_IOS=1
+PLATFORM_FLAGS := -isysroot $(SDK) -target $(TARGET_TRIPLE) -mios-version-min=$(MIN_IOS_VERSION) -DIOS_VERSION=$(MIN_IOS_VERSION) -DLUAU_PLATFORM_IOS=1 -DLUAU_TARGET_IOS=1
 
 # Define output directories
 BUILD_DIR := build
@@ -45,7 +46,7 @@ INSTALL_DIR := /usr/local/lib
 CXX := clang++
 CC := clang
 OBJCXX := clang++
-LD := $(CXX) $(PLATFORM_FLAGS)
+LD := $(CXX) $(PLATFORM_FLAGS) -fuse-ld=lld
 
 # Add feature-specific flags
 ifeq ($(USE_DOBBY),1)
