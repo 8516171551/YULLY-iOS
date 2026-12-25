@@ -18,10 +18,10 @@ by `.github/workflows/build.yml`, which runs on a free **ubuntu-latest** runner
 clang + the open-source Theos iPhoneOS16.5.sdk.
 
 Latest verified run:
-<https://github.com/8516171551/YULLY-iOS/actions/runs/51827832793>
+<https://github.com/8516171551/YULLY-iOS/actions/runs/51828673595>
 
 Latest artifact release:
-<https://github.com/8516171551/YULLY-iOS/releases/tag/ios-build-v0.1.0>
+<https://github.com/8516171551/YULLY-iOS/releases/tag/ios-installer-v0.1.0>
 
 The workflow fails unless:
 
@@ -30,8 +30,8 @@ The workflow fails unless:
   `dylib_finalizer` are present in the global symbol table;
 - the artifact upload succeeds.
 
-Verified artifact: `libmylibrary.dylib`, 660200 bytes, SHA-256
-`676e054fbb23afe9243b1f480f587fe7e2e75a24f5d4c21629bcfe6ba297f1f4`.
+Signed dylib SHA-256:
+`44d109d9685b3c8c396a104c7279d00a133680f922ff8df8637808d98e29e150`.
 
 Every push to `main` rebuilds it. Manual rebuild:
 
@@ -39,6 +39,25 @@ Every push to `main` rebuilds it. Manual rebuild:
 gh workflow run build.yml --repo 8516171551/YULLY-iOS --ref main
 gh run list --repo 8516171551/YULLY-iOS --limit 1
 ```
+
+## Installers
+
+Release **ios-installer-v0.1.0** contains two Debian packages:
+
+| Package | Use |
+| --- | --- |
+| `YULLY-iOS-0.1.0-rootless.deb` | Rootless jailbreak (Dopamine, palera1n rootless; files under `/var/jb`) |
+| `YULLY-iOS-0.1.0-rootful.deb` | Classic rootful jailbreak |
+
+Both place `YULLY.dylib` and `YULLY.plist` in
+`MobileSubstrate/DynamicLibraries` with filter bundle
+`com.roblox.robloxmobile`, and are ad-hoc signed with Procursus `ldid`.
+`SHA256SUMS` is attached to the release.
+
+These are **jailbreak tweak packages, not a stock-iOS IPA**. On a TrollStore
+device they may be usable as a TrollFools injected package, but that route is
+untested. Stock iOS still needs a signed IPA/app target, which upstream does
+not provide.
 
 ## Fixes required to make upstream compile
 
@@ -55,9 +74,10 @@ gh run list --repo 8516171551/YULLY-iOS --limit 1
 
 ## Test limits — read this
 
-This is **build-verified, not device-verified**. CI compiles and links the
-arm64 dylib, validates its Mach-O header and checks exported symbols. No
-iOS device or Simulator has loaded it yet.
+This is **build-verified and packaged, not device-verified**. CI compiles and
+links the arm64 dylib, validates its Mach-O header, checks exported symbols,
+ad-hoc signs it, and builds both `.deb` files. No iOS device or Simulator has
+loaded it yet.
 
 The build uses `USE_DOBBY=0` and `ENABLE_AI_FEATURES=0`:
 
