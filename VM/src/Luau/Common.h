@@ -7,6 +7,18 @@
 // Fast flag system stubs
 #define LUAU_FASTFLAGVARIABLE(name) namespace FFlag { bool name = true; }
 #define LUAU_FASTFLAG(name) FFlag::name
+#define LUAU_DYNAMIC_FASTFLAGVARIABLE(name, defaultValue) namespace DFFlag { bool name = defaultValue; }
+#define LUAU_DYNAMIC_FASTFLAG(name) DFFlag::name
+
+// Control-flow annotation used by the Roblox Luau fork
+#if defined(__has_cpp_attribute)
+#if __has_cpp_attribute(fallthrough)
+#define LUAU_FALLTHROUGH [[fallthrough]]
+#endif
+#endif
+#if !defined(LUAU_FALLTHROUGH)
+#define LUAU_FALLTHROUGH ((void)0)
+#endif
 
 // LIKELY/UNLIKELY macros for optimization
 #if defined(__GNUC__) || defined(__clang__)
