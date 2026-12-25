@@ -205,7 +205,7 @@ extern "C" {
     
     void AIIntegration_Initialize() {
         // Initialize AI integration
-#ifdef ENABLE_AI_FEATURES
+#if ENABLE_AI_FEATURES
         #ifdef __APPLE__
         try {
             std::cout << "Initializing AI Integration..." << std::endl;
@@ -255,7 +255,7 @@ extern "C" {
         
         static std::string suggestions;
         
-#ifdef ENABLE_AI_FEATURES
+#if ENABLE_AI_FEATURES
         try {
 #ifdef __APPLE__
             // Get script assistant
